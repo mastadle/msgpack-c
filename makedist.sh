@@ -17,7 +17,6 @@ test -f README    || cp -f README.md README
 tar cf $filename $prefix/example
 tar --append --file=$filename $prefix/test
 tar --append --file=$filename $prefix/include
-tar --append --file=$filename $prefix/erb
 tar --append --file=$filename $prefix/fuzz
 tar --append --file=$filename $prefix/cmake
 

@@ -11,7 +11,6 @@
 #ifndef MSGPACK_V3_META_DECL_HPP
 #define MSGPACK_V3_META_DECL_HPP
 
-#if !defined(MSGPACK_USE_CPP03)
 
 #include "msgpack/v2/meta_decl.hpp"
 
@@ -45,6 +44,5 @@ using v2::gen_seq;
 
 } // namespace msgpack
 
-#endif // !defined(MSGPACK_USE_CPP03)
 
 #endif // MSGPACK_V3_META_DECL_HPP

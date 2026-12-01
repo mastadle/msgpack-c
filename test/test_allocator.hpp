@@ -34,20 +34,6 @@ struct allocator {
     typedef const value_type* const_pointer;
     typedef const value_type& const_reference;
 #endif // MSGPACK_CPP_VERSION <= 201703
-#if defined(MSGPACK_USE_CPP03)
-    allocator() throw() {}
-    allocator (const allocator& alloc) throw()
-        :alloc_(alloc.alloc_) {}
-    template <class U>
-    allocator (const allocator<U>& alloc) throw()
-        :alloc_(alloc.alloc_) {}
-
-
-    void construct ( pointer p, const_reference val ) {
-        return alloc_.construct(p, val);
-    }
-    size_type max_size() const throw() { return alloc_.max_size(); }
-#else  // defined(MSGPACK_USE_CPP03)
     allocator() noexcept {}
     allocator (const allocator& alloc) noexcept
         :alloc_(alloc.alloc_) {}
@@ -69,7 +55,6 @@ struct allocator {
         return std::allocator_traits<decltype(alloc_)>::max_size(alloc_);
     }
 #endif // MSGPACK_CPP_VERSION <= 201703
-#endif // defined(MSGPACK_USE_CPP03)
     pointer allocate (size_type n) {
         return alloc_.allocate(n);
     }

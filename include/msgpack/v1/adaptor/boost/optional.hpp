@@ -46,7 +46,6 @@ MSGPACK_API_VERSION_NAMESPACE(v1) {
 
 namespace adaptor {
 
-#if !defined (MSGPACK_USE_CPP03)
 
 template <typename T>
 struct as<boost::optional<T>, typename std::enable_if<msgpack::has_as<T>::value>::type> {
@@ -56,7 +55,6 @@ struct as<boost::optional<T>, typename std::enable_if<msgpack::has_as<T>::value>
     }
 };
 
-#endif // !defined (MSGPACK_USE_CPP03)
 
 template <typename T>
 struct convert<boost::optional<T> > {
@@ -65,11 +63,7 @@ struct convert<boost::optional<T> > {
         else {
             T t;
             msgpack::adaptor::convert<T>()(o, t);
-#if !defined (MSGPACK_USE_CPP03)
             v = std::move(t);
-#else  // !defined (MSGPACK_USE_CPP03)
-            v = t;
-#endif // !defined (MSGPACK_USE_CPP03)
         }
         return o;
     }

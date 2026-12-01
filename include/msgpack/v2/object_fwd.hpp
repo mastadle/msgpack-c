@@ -63,7 +63,6 @@ public:
     implicit_type convert() const;
 };
 
-#if !defined(MSGPACK_USE_CPP03)
 
 namespace adaptor {
 
@@ -98,7 +97,6 @@ public:
     static constexpr bool value = type::value;
 };
 
-#endif // !defined(MSGPACK_USE_CPP03)
 
 /// @cond
 } // MSGPACK_API_VERSION_NAMESPACE(v2)

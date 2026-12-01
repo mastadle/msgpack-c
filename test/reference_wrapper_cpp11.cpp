@@ -8,7 +8,6 @@
 #include "config.h"
 #endif
 
-#if !defined(MSGPACK_USE_CPP03)
 
 BOOST_AUTO_TEST_CASE(pack_convert)
 {
@@ -97,4 +96,3 @@ BOOST_AUTO_TEST_CASE(object_with_zone_const)
     BOOST_CHECK_EQUAL(s1, s2);
 }
 
-#endif // !defined(MSGPACK_USE_CPP03)

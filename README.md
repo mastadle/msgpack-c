@@ -125,10 +125,8 @@ Building and Installing
 
 You will need:
 
-- `gcc >= 4.1.0`
+- A C++11 compliant compiler (e.g. `gcc >= 4.8.1`, `clang >= 3.3`, MSVC 2015 or newer)
 - `cmake >= 3.1.0`
-
-C++03:
 
 ```bash
 git clone https://github.com/msgpack/msgpack-c.git

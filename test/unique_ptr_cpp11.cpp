@@ -9,7 +9,6 @@
 #include "config.h"
 #endif
 
-#if !defined(MSGPACK_USE_CPP03)
 
 BOOST_AUTO_TEST_CASE(pack_convert_nil)
 {
@@ -125,4 +124,3 @@ BOOST_AUTO_TEST_CASE(pack_convert_nil_no_def_con)
 }
 
 
-#endif // !defined(MSGPACK_USE_CPP03)

@@ -138,7 +138,6 @@ BOOST_AUTO_TEST_CASE(object_with_zone_vector_optional)
     BOOST_CHECK(val1 == val2);
 }
 
-#if !defined(MSGPACK_USE_CPP03)
 
 struct no_def_con {
     no_def_con() = delete;
@@ -182,6 +181,5 @@ BOOST_AUTO_TEST_CASE(pack_convert_no_def_con)
     BOOST_CHECK(val1 == val2);
 }
 
-#endif // !defined(MSGPACK_USE_CPP03
 
 #endif // defined(MSGPACK_NO_BOOST)

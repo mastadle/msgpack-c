@@ -3,7 +3,6 @@
 #define BOOST_TEST_MODULE reference
 #include <boost/test/unit_test.hpp>
 
-#if !defined(MSGPACK_USE_CPP03)
 
 BOOST_AUTO_TEST_CASE(unpack_int)
 {
@@ -231,4 +230,3 @@ BOOST_AUTO_TEST_CASE(unpack_ext_sized_ref_7)
     BOOST_CHECK_EQUAL(&sbuf, s_p);
 }
 
-#endif // !defined(MSGPACK_USE_CPP03)

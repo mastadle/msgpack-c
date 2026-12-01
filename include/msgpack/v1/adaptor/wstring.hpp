@@ -25,7 +25,6 @@ MSGPACK_API_VERSION_NAMESPACE(v1) {
 
 namespace adaptor {
 
-#if !defined(MSGPACK_USE_CPP03)
 
 template <>
 struct as<std::wstring> {
@@ -45,7 +44,6 @@ struct as<std::wstring> {
     }
 };
 
-#endif // !defined(MSGPACK_USE_CPP03)
 
 template <>
 struct convert<std::wstring> {

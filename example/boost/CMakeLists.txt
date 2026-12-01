@@ -7,11 +7,9 @@ LIST (APPEND exec_PROGRAMS
     msgpack_variant_mapbased.cpp
 )
 
-IF (MSGPACK_CXX11 OR MSGPACK_CXX14 OR MSGPACK_CXX17 OR MSGPACK_CXX20)
-    LIST (APPEND exec_PROGRAMS asio_send_recv.cpp)
-    IF (ZLIB_FOUND)
-        LIST (APPEND exec_PROGRAMS asio_send_recv_zlib.cpp)
-    ENDIF ()
+LIST (APPEND exec_PROGRAMS asio_send_recv.cpp)
+IF (ZLIB_FOUND)
+    LIST (APPEND exec_PROGRAMS asio_send_recv_zlib.cpp)
 ENDIF ()
 
 FOREACH (source_file ${exec_PROGRAMS})

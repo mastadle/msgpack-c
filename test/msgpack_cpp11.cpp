@@ -7,7 +7,6 @@
 #include "config.h"
 #endif
 
-#if !defined(MSGPACK_USE_CPP03)
 
 class TestEnumClassMemberClass
 {
@@ -1754,4 +1753,3 @@ BOOST_AUTO_TEST_CASE(timespec_nanosec_out_of_range)
     BOOST_CHECK_THROW(oh.get().as<timespec>(), msgpack::type_error);
 }
 
-#endif // !defined(MSGPACK_USE_CPP03)

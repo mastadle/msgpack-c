@@ -49,33 +49,6 @@
 #endif
 
 #ifdef _WIN32
-#   if defined(_KERNEL_MODE)
-#       define _msgpack_atomic_counter_header <ntddk.h>
-#   else
-#       define _msgpack_atomic_counter_header <windows.h>
-#       if !defined(WIN32_LEAN_AND_MEAN)
-#           define WIN32_LEAN_AND_MEAN
-#       endif /* WIN32_LEAN_AND_MEAN */
-#   endif
-    typedef long _msgpack_atomic_counter_t;
-#if defined(_AMD64_) || defined(_M_X64) || defined(_M_ARM64)
-#    define _msgpack_sync_decr_and_fetch(ptr) _InterlockedDecrement(ptr)
-#    define _msgpack_sync_incr_and_fetch(ptr) _InterlockedIncrement(ptr)
-#else
-#    define _msgpack_sync_decr_and_fetch(ptr) InterlockedDecrement(ptr)
-#    define _msgpack_sync_incr_and_fetch(ptr) InterlockedIncrement(ptr)
-#endif
-#elif defined(__GNUC__) && ((__GNUC__*10 + __GNUC_MINOR__) < 41)
-
-#   define _msgpack_atomic_counter_header "msgpack/gcc_atomic.hpp"
-
-#else
-    typedef unsigned int _msgpack_atomic_counter_t;
-#   define _msgpack_sync_decr_and_fetch(ptr) __sync_sub_and_fetch(ptr, 1)
-#   define _msgpack_sync_incr_and_fetch(ptr) __sync_add_and_fetch(ptr, 1)
-#endif
-
-#ifdef _WIN32
 
     /* numeric_limits<T>::min,max */
 #   ifdef max

@@ -18,9 +18,7 @@
 
 #include "msgpack/adaptor/pair.hpp"
 
-#if !defined (MSGPACK_USE_CPP03)
 #include "msgpack/adaptor/cpp11/tuple.hpp"
-#endif // #if !defined (MSGPACK_USE_CPP03)
 
 #if defined(__GNUC__)
 #pragma GCC diagnostic push
@@ -61,7 +59,6 @@ struct is_std_pair<std::pair<T, U> > {
     static bool const value = true;
 };
 
-#if !defined(MSGPACK_USE_CPP03)
 
 template <typename T>
 struct is_std_tuple {
@@ -73,7 +70,6 @@ struct is_std_tuple<std::tuple<Args...>> {
     static bool const value = true;
 };
 
-#endif // !defined(MSGPACK_USE_CPP03)
 
 template <typename T>
 struct is_seq_no_pair_no_tuple {
@@ -81,16 +77,13 @@ struct is_seq_no_pair_no_tuple {
         boost::fusion::traits::is_sequence<T>::value
         &&
         !is_std_pair<T>::value
-#if !defined (MSGPACK_USE_CPP03)
         &&
         !is_std_tuple<T>::value
-#endif // !defined (MSGPACK_USE_CPP03)
         ;
 };
 
 } // namespace detail
 
-#if !defined (MSGPACK_USE_CPP03)
 
 template <typename T>
 struct as<
@@ -135,7 +128,6 @@ struct as<
     }
 };
 
-#endif // !defined (MSGPACK_USE_CPP03)
 
 template <typename T>
 struct convert<T, typename msgpack::enable_if<detail::is_seq_no_pair_no_tuple<T>::value>::type > {

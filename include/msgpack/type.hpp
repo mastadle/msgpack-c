@@ -26,12 +26,6 @@
 #include "adaptor/msgpack_tuple.hpp"
 #include "adaptor/define.hpp"
 
-#if defined(MSGPACK_USE_CPP03)
-
-#include "adaptor/tr1/unordered_map.hpp"
-#include "adaptor/tr1/unordered_set.hpp"
-
-#else  // defined(MSGPACK_USE_CPP03)
 
 #include "adaptor/cpp11/array.hpp"
 #include "adaptor/cpp11/array_char.hpp"
@@ -69,14 +63,11 @@
 #include "adaptor/cpp20/span.hpp"
 #endif // MSGPACK_HAS_INCLUDE(<span>)
 
-#endif // defined(MSGPACK_USE_CPP03)
 
 #if !defined(MSGPACK_NO_BOOST)
 #include "adaptor/boost/fusion.hpp"
 
-#if !defined(MSGPACK_USE_CPP03)
 #include "adaptor/boost/msgpack_variant.hpp"
-#endif // !defined(MSGPACK_USE_CPP03)
 
 #include "adaptor/boost/optional.hpp"
 #include "adaptor/boost/string_ref.hpp"

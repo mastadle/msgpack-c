@@ -642,10 +642,8 @@ public:
     parser(ReferencedBufferHook& hook,
            std::size_t initial_buffer_size = MSGPACK_UNPACKER_INIT_BUFFER_SIZE);
 
-#if !defined(MSGPACK_USE_CPP03)
     parser(this_type&& other);
     this_type& operator=(this_type&& other);
-#endif // !defined(MSGPACK_USE_CPP03)
 
     ~parser();
 
@@ -780,15 +778,9 @@ private:
     std::size_t m_initial_buffer_size;
     ReferencedBufferHook* m_referenced_buffer_hook;
 
-#if defined(MSGPACK_USE_CPP03)
-private:
-    parser(const this_type&);
-    this_type& operator=(const this_type&);
-#else  // defined(MSGPACK_USE_CPP03)
 public:
     parser(const this_type&) = delete;
     this_type& operator=(const this_type&) = delete;
-#endif // defined(MSGPACK_USE_CPP03)
 };
 
 template <typename VisitorHolder, typename ReferencedBufferHook>
@@ -816,7 +808,6 @@ inline parser<VisitorHolder, ReferencedBufferHook>::parser(
     detail::init_count(m_buffer);
 }
 
-#if !defined(MSGPACK_USE_CPP03)
 // Move constructor and move assignment operator
 
 template <typename VisitorHolder, typename ReferencedBufferHook>
@@ -845,7 +836,6 @@ inline parser<VisitorHolder, ReferencedBufferHook>& parser<VisitorHolder, Refere
     return *this;
 }
 
-#endif // !defined(MSGPACK_USE_CPP03)
 
 
 template <typename VisitorHolder, typename ReferencedBufferHook>

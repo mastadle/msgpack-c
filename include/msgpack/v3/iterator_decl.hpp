@@ -10,7 +10,6 @@
 
 #ifndef MSGPACK_V3_ITERATOR_DECL_HPP
 #define MSGPACK_V3_ITERATOR_DECL_HPP
-#if !defined(MSGPACK_USE_CPP03)
 
 #include "msgpack/v2/iterator_decl.hpp"
 
@@ -29,5 +28,4 @@ using v2::end;
 
 }
 
-#endif // !defined(MSGPACK_USE_CPP03)
 #endif // MSGPACK_V3_ITERATOR_DECL_HPP

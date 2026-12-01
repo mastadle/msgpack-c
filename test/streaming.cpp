@@ -109,7 +109,6 @@ BOOST_AUTO_TEST_CASE(basic_pointer)
 
 #endif // MSGPACK_DEFAULT_API_VERSION == 1
 
-#if !defined(MSGPACK_USE_CPP03)
 
 BOOST_AUTO_TEST_CASE(move)
 {
@@ -159,7 +158,6 @@ BOOST_AUTO_TEST_CASE(move)
     }
 }
 
-#endif // !defined(MSGPACK_USE_CPP03)
 
 class event_handler {
 public:
@@ -332,7 +330,7 @@ BOOST_AUTO_TEST_CASE(event_compat)
     handler.on_read();
 }
 
-#endif // !defined(MSGPACK_USE_CPP03)
+#endif // MSGPACK_DEFAULT_API_VERSION == 1
 
 // https://github.com/msgpack/msgpack-c/issues/1181
 template <typename Unpacker>

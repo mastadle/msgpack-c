@@ -279,7 +279,6 @@ typedef basic_variant<
 
 namespace adaptor {
 
-#if !defined (MSGPACK_USE_CPP03)
 
 template <typename STR, typename BIN, typename EXT>
 struct as<type::basic_variant<STR, BIN, EXT> > {
@@ -313,7 +312,6 @@ struct as<type::basic_variant<STR, BIN, EXT> > {
     }
 };
 
-#endif // !defined (MSGPACK_USE_CPP03)
 
 
 template <typename STR, typename BIN, typename EXT>

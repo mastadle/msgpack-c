@@ -53,11 +53,7 @@ public:
      */
     object_handle(
         msgpack::object const& obj,
-#if defined(MSGPACK_USE_CPP03)
-        msgpack::unique_ptr<msgpack::zone> z
-#else  // defined(MSGPACK_USE_CPP03)
         msgpack::unique_ptr<msgpack::zone>&& z
-#endif // defined(MSGPACK_USE_CPP03)
     ) :
         m_obj(obj), m_zone(msgpack::move(z)) { }
 
@@ -97,38 +93,6 @@ public:
     const msgpack::unique_ptr<msgpack::zone>& zone() const
         { return m_zone; }
 
-#if defined(MSGPACK_USE_CPP03)
-    struct object_handle_ref {
-        object_handle_ref(object_handle* oh):m_oh(oh) {}
-        object_handle* m_oh;
-    };
-
-    object_handle(object_handle& other):
-        m_obj(other.m_obj),
-        m_zone(msgpack::move(other.m_zone)) {
-    }
-
-    object_handle(object_handle_ref ref):
-        m_obj(ref.m_oh->m_obj),
-        m_zone(msgpack::move(ref.m_oh->m_zone)) {
-    }
-
-    object_handle& operator=(object_handle& other) {
-        m_obj = other.m_obj;
-        m_zone = msgpack::move(other.m_zone);
-        return *this;
-    }
-
-    object_handle& operator=(object_handle_ref ref) {
-        m_obj = ref.m_oh->m_obj;
-        m_zone = msgpack::move(ref.m_oh->m_zone);
-        return *this;
-    }
-
-    operator object_handle_ref() {
-        return object_handle_ref(this);
-    }
-#endif // defined(MSGPACK_USE_CPP03)
 
 private:
     msgpack::object m_obj;
@@ -1114,17 +1078,6 @@ inline bool object::convert_if_not_nil(T& v) const
     return true;
 }
 
-#if defined(MSGPACK_USE_CPP03)
-
-template <typename T>
-inline T object::as() const
-{
-    T v;
-    convert(v);
-    return v;
-}
-
-#else  // defined(MSGPACK_USE_CPP03)
 
 template <typename T>
 inline typename std::enable_if<msgpack::has_as<T>::value, T>::type object::as() const {
@@ -1138,7 +1091,6 @@ inline typename std::enable_if<!msgpack::has_as<T>::value, T>::type object::as()
     return v;
 }
 
-#endif // defined(MSGPACK_USE_CPP03)
 
 inline object::object()
 {

@@ -11,7 +11,6 @@
 #ifndef MSGPACK_V1_META_DECL_HPP
 #define MSGPACK_V1_META_DECL_HPP
 
-#if !defined(MSGPACK_USE_CPP03)
 
 #include "msgpack/versioning.hpp"
 #include <type_traits>
@@ -52,6 +51,5 @@ struct is_non_const_pointer;
 
 } // namespace msgpack
 
-#endif // !defined(MSGPACK_USE_CPP03)
 
 #endif // MSGPACK_V1_META_DECL_HPP

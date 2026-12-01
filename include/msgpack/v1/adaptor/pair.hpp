@@ -25,7 +25,6 @@ MSGPACK_API_VERSION_NAMESPACE(v1) {
 
 namespace adaptor {
 
-#if !defined(MSGPACK_USE_CPP03)
 
 template <typename T1, typename T2>
 struct as<std::pair<T1, T2>,
@@ -37,7 +36,6 @@ struct as<std::pair<T1, T2>,
     }
 };
 
-#endif // !defined(MSGPACK_USE_CPP03)
 
 template <typename T1, typename T2>
 struct convert<std::pair<T1, T2> > {

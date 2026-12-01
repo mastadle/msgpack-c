@@ -32,7 +32,6 @@ public:
         m_stack.push_back(&m_obj);
     }
 
-#if !defined(MSGPACK_USE_CPP03)
     create_object_visitor(create_object_visitor&& other)
         :m_func(other.m_func),
          m_user_data(other.m_user_data),
@@ -50,7 +49,6 @@ public:
         }
         return *this;
     }
-#endif // !defined(MSGPACK_USE_CPP03)
 
     void init() {
         m_stack.resize(1);

@@ -47,7 +47,6 @@ struct object_ext {
 };
 
 
-#if !defined(MSGPACK_USE_CPP03)
 
 template <typename T>
 struct has_as {
@@ -66,7 +65,6 @@ public:
     static constexpr bool value = type::value;
 };
 
-#endif // !defined(MSGPACK_USE_CPP03)
 
 struct object_with_zone_type;
 
@@ -100,18 +98,6 @@ struct object {
      */
     bool is_nil() const { return type == msgpack::type::NIL; }
 
-#if defined(MSGPACK_USE_CPP03)
-
-    /// Get value as T
-    /**
-     * If the object can't be converted to T, msgpack::type_error would be thrown.
-     * @tparam T The type you want to get.
-     * @return The converted object.
-     */
-    template <typename T>
-    T as() const;
-
-#else  // defined(MSGPACK_USE_CPP03)
 
     /// Get value as T
     /**
@@ -131,7 +117,6 @@ struct object {
     template <typename T>
     typename std::enable_if<!msgpack::has_as<T>::value, T>::type as() const;
 
-#endif // defined(MSGPACK_USE_CPP03)
 
     /// Convert the object
     /**

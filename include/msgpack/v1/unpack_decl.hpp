@@ -21,9 +21,7 @@
 #include <memory>
 #include <stdexcept>
 
-#if !defined(MSGPACK_USE_CPP03)
 #include <atomic>
-#endif
 
 
 #if defined(_MSC_VER)
@@ -33,11 +31,7 @@
 #endif
 #endif // defined(_MSC_VER)
 
-#ifdef _msgpack_atomic_counter_header
-#include _msgpack_atomic_counter_header
-#endif
-
-const size_t COUNTER_SIZE = sizeof(_msgpack_atomic_counter_t);
+const size_t COUNTER_SIZE = sizeof(std::atomic<unsigned int>);
 
 #ifndef MSGPACK_UNPACKER_INIT_BUFFER_SIZE
 #define MSGPACK_UNPACKER_INIT_BUFFER_SIZE (64*1024)
@@ -167,15 +161,9 @@ void decr_count(void* buffer);
 
 void incr_count(void* buffer);
 
-#if defined(MSGPACK_USE_CPP03)
-
-_msgpack_atomic_counter_t get_count(void* buffer);
-
-#else  // defined(MSGPACK_USE_CPP03)
 
 std::atomic<unsigned int> const& get_count(void* buffer);
 
-#endif // defined(MSGPACK_USE_CPP03)
 
 struct fix_tag {
     char f1[65]; // FIXME unique size is required. or use is_same meta function.

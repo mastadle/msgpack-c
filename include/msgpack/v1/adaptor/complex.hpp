@@ -24,7 +24,6 @@ MSGPACK_API_VERSION_NAMESPACE(v1) {
 
 namespace adaptor {
 
-#if !defined(MSGPACK_USE_CPP03)
 
 template <typename T>
 struct as<std::complex<T>, typename std::enable_if<msgpack::has_as<T>::value>::type> {
@@ -37,7 +36,6 @@ struct as<std::complex<T>, typename std::enable_if<msgpack::has_as<T>::value>::t
     }
 };
 
-#endif // !defined(MSGPACK_USE_CPP03)
 
 template <typename T>
 struct convert<std::complex<T> > {

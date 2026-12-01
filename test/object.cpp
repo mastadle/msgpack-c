@@ -17,7 +17,6 @@ struct outer_enum {
 
 MSGPACK_ADD_ENUM(outer_enum::enum_test);
 
-#if !defined(MSGPACK_USE_CPP03)
 
 enum class enum_class_test {
     elem
@@ -33,7 +32,6 @@ struct outer_enum_class {
 
 MSGPACK_ADD_ENUM(outer_enum_class::enum_class_test);
 
-#endif // !defined(MSGPACK_USE_CPP03)
 
 struct myclass {
     myclass() : num(0), str("default") { }
@@ -301,7 +299,6 @@ BOOST_AUTO_TEST_CASE(construct_enum)
     BOOST_CHECK_EQUAL(static_cast<uint64_t>(elem), obj.via.u64);
 }
 
-#if !defined(MSGPACK_USE_CPP03)
 
 BOOST_AUTO_TEST_CASE(construct_enum_newstyle)
 {
@@ -310,7 +307,6 @@ BOOST_AUTO_TEST_CASE(construct_enum_newstyle)
     BOOST_CHECK_EQUAL(elem, obj.via.u64);
 }
 
-#endif // !defined(MSGPACK_USE_CPP03)
 
 BOOST_AUTO_TEST_CASE(construct_enum_outer)
 {
@@ -319,7 +315,6 @@ BOOST_AUTO_TEST_CASE(construct_enum_outer)
     BOOST_CHECK_EQUAL(static_cast<uint64_t>(elem), obj.via.u64);
 }
 
-#if !defined(MSGPACK_USE_CPP03)
 
 BOOST_AUTO_TEST_CASE(construct_enum_outer_newstyle)
 {
@@ -343,7 +338,6 @@ BOOST_AUTO_TEST_CASE(construct_class_enum_outer)
     BOOST_CHECK_EQUAL(elem, obj.via.u64);
 }
 
-#endif // !defined(MSGPACK_USE_CPP03)
 
 BOOST_AUTO_TEST_CASE(clone_int)
 {

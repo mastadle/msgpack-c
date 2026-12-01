@@ -25,7 +25,6 @@ MSGPACK_API_VERSION_NAMESPACE(v1) {
 
 namespace adaptor {
 
-#if !defined(MSGPACK_USE_CPP03)
 
 template <typename T, typename Alloc>
 struct as<std::vector<T, Alloc>, typename std::enable_if<msgpack::has_as<T>::value>::type> {
@@ -45,7 +44,6 @@ struct as<std::vector<T, Alloc>, typename std::enable_if<msgpack::has_as<T>::val
     }
 };
 
-#endif // !defined(MSGPACK_USE_CPP03)
 
 template <typename T, typename Alloc>
 struct convert<std::vector<T, Alloc> > {

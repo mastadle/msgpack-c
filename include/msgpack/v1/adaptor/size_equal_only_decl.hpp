@@ -35,12 +35,10 @@ std::size_t size(T const& t);
 template <typename T, std::size_t N>
 std::size_t size(const T(&)[N]);
 
-#if !defined(MSGPACK_USE_CPP03)
 
 template <typename... T>
 std::size_t size(std::tuple<T...> const&);
 
-#endif // !defined(MSGPACK_USE_CPP03)
 
 } // namespace type
 

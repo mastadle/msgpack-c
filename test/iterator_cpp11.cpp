@@ -7,7 +7,6 @@
 #include "config.h"
 #endif
 
-#if !defined(MSGPACK_USE_CPP03)
 #include <iterator>
 
 // C++11
@@ -68,4 +67,3 @@ BOOST_AUTO_TEST_CASE(map)
     }
 }
 
-#endif // !defined(MSGPACK_USE_CPP03

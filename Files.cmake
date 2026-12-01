@@ -77,7 +77,6 @@ SET (msgpack-cxx_HEADERS
     include/msgpack/create_object_visitor_decl.hpp
     include/msgpack/fbuffer.hpp
     include/msgpack/fbuffer_decl.hpp
-    include/msgpack/gcc_atomic.hpp
     include/msgpack/iterator.hpp
     include/msgpack/iterator_decl.hpp
     include/msgpack/meta.hpp
@@ -549,12 +548,6 @@ SET (msgpack-cxx_HEADERS
     include/msgpack/v1/adaptor/define.hpp
     include/msgpack/v1/adaptor/define_decl.hpp
     include/msgpack/v1/adaptor/deque.hpp
-    include/msgpack/v1/adaptor/detail/cpp03_define_array.hpp
-    include/msgpack/v1/adaptor/detail/cpp03_define_array_decl.hpp
-    include/msgpack/v1/adaptor/detail/cpp03_define_map.hpp
-    include/msgpack/v1/adaptor/detail/cpp03_define_map_decl.hpp
-    include/msgpack/v1/adaptor/detail/cpp03_msgpack_tuple.hpp
-    include/msgpack/v1/adaptor/detail/cpp03_msgpack_tuple_decl.hpp
     include/msgpack/v1/adaptor/detail/cpp11_convert_helper.hpp
     include/msgpack/v1/adaptor/detail/cpp11_define_array.hpp
     include/msgpack/v1/adaptor/detail/cpp11_define_array_decl.hpp
@@ -594,8 +587,6 @@ SET (msgpack-cxx_HEADERS
     include/msgpack/v1/adaptor/wstring.hpp
     include/msgpack/v1/cpp_config.hpp
     include/msgpack/v1/cpp_config_decl.hpp
-    include/msgpack/v1/detail/cpp03_zone.hpp
-    include/msgpack/v1/detail/cpp03_zone_decl.hpp
     include/msgpack/v1/detail/cpp11_zone.hpp
     include/msgpack/v1/detail/cpp11_zone_decl.hpp
     include/msgpack/v1/fbuffer.hpp
@@ -630,9 +621,6 @@ SET (msgpack-cxx_HEADERS
     include/msgpack/v2/adaptor/boost/msgpack_variant_decl.hpp
     include/msgpack/v2/adaptor/check_container_size_decl.hpp
     include/msgpack/v2/adaptor/define_decl.hpp
-    include/msgpack/v2/adaptor/detail/cpp03_define_array_decl.hpp
-    include/msgpack/v2/adaptor/detail/cpp03_define_map_decl.hpp
-    include/msgpack/v2/adaptor/detail/cpp03_msgpack_tuple_decl.hpp
     include/msgpack/v2/adaptor/detail/cpp11_define_array_decl.hpp
     include/msgpack/v2/adaptor/detail/cpp11_define_map_decl.hpp
     include/msgpack/v2/adaptor/detail/cpp11_msgpack_tuple_decl.hpp
@@ -648,7 +636,6 @@ SET (msgpack-cxx_HEADERS
     include/msgpack/v2/cpp_config_decl.hpp
     include/msgpack/v2/create_object_visitor.hpp
     include/msgpack/v2/create_object_visitor_decl.hpp
-    include/msgpack/v2/detail/cpp03_zone_decl.hpp
     include/msgpack/v2/detail/cpp11_zone_decl.hpp
     include/msgpack/v2/fbuffer_decl.hpp
     include/msgpack/v2/iterator_decl.hpp
@@ -679,9 +666,6 @@ SET (msgpack-cxx_HEADERS
     include/msgpack/v3/adaptor/boost/msgpack_variant_decl.hpp
     include/msgpack/v3/adaptor/check_container_size_decl.hpp
     include/msgpack/v3/adaptor/define_decl.hpp
-    include/msgpack/v3/adaptor/detail/cpp03_define_array_decl.hpp
-    include/msgpack/v3/adaptor/detail/cpp03_define_map_decl.hpp
-    include/msgpack/v3/adaptor/detail/cpp03_msgpack_tuple_decl.hpp
     include/msgpack/v3/adaptor/detail/cpp11_define_array_decl.hpp
     include/msgpack/v3/adaptor/detail/cpp11_define_map_decl.hpp
     include/msgpack/v3/adaptor/detail/cpp11_msgpack_tuple_decl.hpp
@@ -696,7 +680,6 @@ SET (msgpack-cxx_HEADERS
     include/msgpack/v3/adaptor/v4raw_decl.hpp
     include/msgpack/v3/cpp_config_decl.hpp
     include/msgpack/v3/create_object_visitor_decl.hpp
-    include/msgpack/v3/detail/cpp03_zone_decl.hpp
     include/msgpack/v3/detail/cpp11_zone_decl.hpp
     include/msgpack/v3/fbuffer_decl.hpp
     include/msgpack/v3/iterator_decl.hpp

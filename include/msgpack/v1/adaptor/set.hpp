@@ -25,7 +25,6 @@ MSGPACK_API_VERSION_NAMESPACE(v1) {
 
 namespace adaptor {
 
-#if !defined(MSGPACK_USE_CPP03)
 
 template <typename T, typename Compare, typename Alloc>
 struct as<std::set<T, Compare, Alloc>, typename std::enable_if<msgpack::has_as<T>::value>::type> {
@@ -42,7 +41,6 @@ struct as<std::set<T, Compare, Alloc>, typename std::enable_if<msgpack::has_as<T
     }
 };
 
-#endif // !defined(MSGPACK_USE_CPP03)
 
 template <typename T, typename Compare, typename Alloc>
 struct convert<std::set<T, Compare, Alloc> > {
@@ -55,11 +53,7 @@ struct convert<std::set<T, Compare, Alloc> > {
             --p;
             tmp.insert(p->as<T>());
         }
-#if MSGPACK_CPP_VERSION >= 201103L
         v = std::move(tmp);
-#else
-        tmp.swap(v);
-#endif
         return o;
     }
 };
@@ -102,7 +96,6 @@ struct object_with_zone<std::set<T, Compare, Alloc> > {
     }
 };
 
-#if !defined(MSGPACK_USE_CPP03)
 
 template <typename T, typename Compare, typename Alloc>
 struct as<std::multiset<T, Compare, Alloc>, typename std::enable_if<msgpack::has_as<T>::value>::type> {
@@ -119,7 +112,6 @@ struct as<std::multiset<T, Compare, Alloc>, typename std::enable_if<msgpack::has
     }
 };
 
-#endif // !defined(MSGPACK_USE_CPP03)
 
 template <typename T, typename Compare, typename Alloc>
 struct convert<std::multiset<T, Compare, Alloc> > {
@@ -132,11 +124,7 @@ struct convert<std::multiset<T, Compare, Alloc> > {
             --p;
             tmp.insert(p->as<T>());
         }
-#if MSGPACK_CPP_VERSION >= 201103L
         v = std::move(tmp);
-#else
-        tmp.swap(v);
-#endif
         return o;
     }
 };

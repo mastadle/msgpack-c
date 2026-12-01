@@ -20,7 +20,6 @@ namespace msgpack {
 MSGPACK_API_VERSION_NAMESPACE(v3) {
 /// @endcond
 
-#if !defined(MSGPACK_USE_CPP03)
 
 namespace adaptor {
 
@@ -58,7 +57,6 @@ public:
     static constexpr bool value = type::value;
 };
 
-#endif // !defined(MSGPACK_USE_CPP03)
 
 
 /// @cond

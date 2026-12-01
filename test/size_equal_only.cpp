@@ -137,7 +137,6 @@ BOOST_AUTO_TEST_CASE(msgpack_tuple)
     }
 }
 
-#if !defined(MSGPACK_USE_CPP03)
 
 BOOST_AUTO_TEST_CASE(tuple)
 {
@@ -223,4 +222,3 @@ BOOST_AUTO_TEST_CASE(custom_class)
     }
 }
 
-#endif //  !defined(MSGPACK_USE_CPP03)

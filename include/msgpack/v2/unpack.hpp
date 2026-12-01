@@ -48,7 +48,6 @@ public:
         set_referenced(false);
     }
 
-#if !defined(MSGPACK_USE_CPP03)
     unpacker(unpacker&& other)
         :parser_t(std::move(other)),
          detail::create_object_visitor(std::move(other)),
@@ -67,7 +66,6 @@ public:
         }
         return *this;
     }
-#endif // !defined(MSGPACK_USE_CPP03)
 
     detail::create_object_visitor& visitor() { return *this; }
     /// Unpack one msgpack::object.

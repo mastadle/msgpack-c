@@ -56,7 +56,6 @@ BOOST_AUTO_TEST_CASE(object_with_zone_convert)
     BOOST_CHECK(fabs(val2.f2 - val1.f2) <= kEPS);
 }
 
-#if !defined(MSGPACK_USE_CPP03)
 
 struct no_def_con1 {
     no_def_con1() = delete;
@@ -219,7 +218,6 @@ BOOST_AUTO_TEST_CASE(pack_convert_no_def_con_def_con)
 
 #endif // !defined(_MSC_VER)
 
-#endif // !defined(MSGPACK_USE_CPP03
 
 #include <boost/fusion/include/std_pair.hpp>
 
@@ -236,7 +234,6 @@ BOOST_AUTO_TEST_CASE(fusion_pack_unpack_convert_pair)
     BOOST_CHECK(val1.second == val2.second);
 }
 
-#if !defined(MSGPACK_USE_CPP03)
 
 #include <boost/fusion/include/std_tuple.hpp>
 
@@ -252,6 +249,5 @@ BOOST_AUTO_TEST_CASE(fusion_pack_unpack_convert_tuple)
     BOOST_CHECK(val1 == val2);
 }
 
-#endif // !defined(MSGPACK_USE_CPP03)
 
 #endif // defined(MSGPACK_NO_BOOST)

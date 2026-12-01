@@ -174,7 +174,6 @@ BOOST_AUTO_TEST_CASE(object_with_zone_vector_unsigned_char_const)
     BOOST_CHECK(ar1 == ar2);
 }
 
-#if !defined(MSGPACK_USE_CPP03)
 
 BOOST_AUTO_TEST_CASE(pack_unpack_convert_array_char)
 {
@@ -316,4 +315,3 @@ BOOST_AUTO_TEST_CASE(object_with_zone_array_unsigned_char_const)
     BOOST_CHECK(ar1 == ar2);
 }
 
-#endif // !defined(MSGPACK_USE_CPP03)

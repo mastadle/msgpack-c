@@ -318,7 +318,6 @@ BOOST_AUTO_TEST_CASE(unpack_depth_over)
 
 
 
-#if !defined(MSGPACK_USE_CPP03)
 
 BOOST_AUTO_TEST_CASE(unpack_array_over_cpp11_no_off_no_ref)
 {
@@ -412,7 +411,6 @@ BOOST_AUTO_TEST_CASE(unpack_array_over_cpp11_off_ref)
     }
 }
 
-#endif // !defined(MSGPACK_USE_CPP03)
 
 BOOST_AUTO_TEST_CASE(unpack_array_over_no_off_no_ref)
 {

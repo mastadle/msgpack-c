@@ -11,7 +11,6 @@
 #ifndef MSGPACK_V1_META_HPP
 #define MSGPACK_V1_META_HPP
 
-#if !defined(MSGPACK_USE_CPP03)
 
 #include "msgpack/v1/meta_decl.hpp"
 
@@ -48,6 +47,5 @@ struct gen_seq<0, Is...> : seq<Is...> {};
 
 } // namespace msgpack
 
-#endif // !defined(MSGPACK_USE_CPP03)
 
 #endif // MSGPACK_V1_META_HPP

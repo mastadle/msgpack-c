@@ -52,7 +52,6 @@ using v1::object_ext;
 using v1::type_error;
 
 
-#if !defined(MSGPACK_USE_CPP03)
 
 namespace adaptor {
 
@@ -64,7 +63,6 @@ struct as;
 template <typename T>
 struct has_as;
 
-#endif // !defined(MSGPACK_USE_CPP03)
 
 /// @cond
 } // MSGPACK_API_VERSION_NAMESPACE(v2)
